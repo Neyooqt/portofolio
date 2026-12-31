@@ -3,47 +3,52 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#04070f" id="meta-theme-color" />
+  <meta name="theme-color" content="#070b14" id="meta-theme-color" />
 
-  <title>Aziz Nurhidayat — Sistem Telekomunikasi | Portofolio</title>
+  <title>Aziz Nurhidayat — Network Engineer &amp; Sistem Telekomunikasi</title>
   <meta
     name="description"
-    content="Portofolio Aziz Nurhidayat — Mahasiswa Sistem Telekomunikasi di Universitas Pendidikan Indonesia. Berfokus pada telekomunikasi, jaringan, server mandiri, implementasi teknologi, dan Internet of Things (IoT)."
+    id="meta-description"
+    content="Portofolio Aziz Nurhidayat — Mahasiswa tingkat akhir Sistem Telekomunikasi di Universitas Pendidikan Indonesia (UPI) dengan pengalaman di bidang Network Engineering, IT Infrastructure, dan Technical Support."
   />
   <meta name="author" content="Aziz Nurhidayat" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Aziz Nurhidayat — Sistem Telekomunikasi | Portofolio" />
+  <meta property="og:title" content="Aziz Nurhidayat — Network Engineer &amp; Sistem Telekomunikasi" />
   <meta
     property="og:description"
-    content="Mahasiswa Sistem Telekomunikasi | Universitas Pendidikan Indonesia. Fokus pada telekomunikasi, jaringan, server mandiri, dan IoT."
+    content="Network Engineer, IT Infrastructure &amp; Technical Support. Mahasiswa Sistem Telekomunikasi, Universitas Pendidikan Indonesia (UPI)."
   />
 
   <!-- Inline SVG Favicon: AN Monogram -->
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2322d3ee'/%3E%3Cstop offset='100%25' stop-color='%233b82f6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='%23070d1c'/%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='none' stroke='url(%23g)' stroke-opacity='0.55' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui, sans-serif' font-weight='700' font-size='26' fill='%23f4f7fc' letter-spacing='-1'%3EAN%3C/text%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1220'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%2322d3ee' stroke-opacity='0.5' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui, sans-serif' font-weight='700' font-size='26' fill='%23f1f5f9' letter-spacing='-1'%3EAN%3C/text%3E%3C/svg%3E"
   />
 
   <!-- Preconnect & Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     rel="stylesheet"
   />
 
   <link rel="stylesheet" href="./styles.css" />
 
-  <!-- Apply saved theme before first paint to prevent flash -->
+  <!-- Apply saved theme & language before first paint to prevent flash -->
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem('an-portfolio-theme');
-        if (saved === 'light' || saved === 'dark') {
-          document.documentElement.setAttribute('data-theme', saved);
-          var meta = document.getElementById('meta-theme-color');
-          if (meta) meta.setAttribute('content', saved === 'light' ? '#eef4fb' : '#04070f');
+        var savedTheme = localStorage.getItem('an-portfolio-theme');
+        var theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('meta-theme-color');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#f4f7fb' : '#070b14');
+
+        var savedLang = localStorage.getItem('an-portfolio-lang');
+        if (savedLang === 'en' || savedLang === 'id') {
+          document.documentElement.setAttribute('lang', savedLang);
         }
       } catch (e) {}
     })();
@@ -51,97 +56,72 @@
 </head>
 <body>
   <!-- Skip Link for Accessibility -->
-  <a class="skip-link" href="#main-content">Langsung ke konten utama</a>
+  <a class="skip-link" href="#main-content" data-i18n="skipLink">Langsung ke konten utama</a>
 
-  <!-- Ambient Liquid Background: Slow Mesh Orbs + Subtle RF Wave & Grid -->
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="ambient-orb orb-1"></div>
-    <div class="ambient-orb orb-2"></div>
-    <div class="ambient-orb orb-3"></div>
-    <div class="ambient-orb orb-4"></div>
-    <div class="ambient-grid"></div>
-    <svg class="ambient-waves" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
-      <path
-        class="rf-wave rf-wave-1"
-        d="M-80 260 C 160 190, 320 330, 560 250 C 800 170, 980 310, 1220 230 C 1340 190, 1430 220, 1520 200"
-        stroke="url(#waveGradCyan)"
-        stroke-width="1.2"
-      />
-      <path
-        class="rf-wave rf-wave-2"
-        d="M-80 510 C 180 430, 360 590, 620 490 C 880 390, 1080 560, 1320 470 C 1410 435, 1470 460, 1540 445"
-        stroke="url(#waveGradBlue)"
-        stroke-width="1.1"
-      />
-      <path
-        class="rf-wave rf-wave-3"
-        d="M-60 730 C 200 660, 420 790, 700 710 C 980 630, 1180 770, 1500 680"
-        stroke="url(#waveGradIndigo)"
-        stroke-width="1"
-      />
-      <defs>
-        <linearGradient id="waveGradCyan" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="currentColor" stop-opacity="0" />
-          <stop offset="28%" stop-color="#22d3ee" stop-opacity="0.22" />
-          <stop offset="68%" stop-color="#3b82f6" stop-opacity="0.16" />
-          <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
-        </linearGradient>
-        <linearGradient id="waveGradBlue" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="currentColor" stop-opacity="0" />
-          <stop offset="35%" stop-color="#3b82f6" stop-opacity="0.18" />
-          <stop offset="72%" stop-color="#818cf8" stop-opacity="0.14" />
-          <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
-        </linearGradient>
-        <linearGradient id="waveGradIndigo" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="currentColor" stop-opacity="0" />
-          <stop offset="45%" stop-color="#22d3ee" stop-opacity="0.14" />
-          <stop offset="80%" stop-color="#60a5fa" stop-opacity="0.12" />
-          <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
-        </linearGradient>
-      </defs>
-    </svg>
-  </div>
+  <!-- Static Lightweight Background Layer (no animated blur orbs) -->
+  <div class="ambient-bg" aria-hidden="true"></div>
 
-  <!-- Top Header / Floating Glass Navigation Bar -->
+  <!-- Top Header / Sticky Navigation Bar (glass layer 1) -->
   <header class="site-header" id="site-header">
-    <div class="nav-shell glass-surface">
-      <a href="#hero" class="nav-brand" aria-label="Kembali ke beranda Aziz Nurhidayat">
-        <span class="monogram-pill glass-icon-box" aria-hidden="true">AN</span>
+    <div class="nav-shell">
+      <a href="#hero" class="nav-brand" id="nav-brand-link" aria-label="Kembali ke beranda Aziz Nurhidayat">
+        <span class="monogram-box" aria-hidden="true">AN</span>
         <span class="brand-text">
           <span class="brand-name">Aziz Nurhidayat</span>
           <span class="brand-role mono">TELKOM · UPI</span>
         </span>
       </a>
 
-      <nav class="desktop-nav" aria-label="Navigasi utama">
+      <nav class="desktop-nav" id="desktop-nav" aria-label="Navigasi utama">
         <span class="nav-indicator" id="desktop-nav-indicator" aria-hidden="true"></span>
-        <a href="#hero" class="nav-link is-active" data-section="hero">Beranda</a>
-        <a href="#tentang" class="nav-link" data-section="tentang">Tentang</a>
-        <a href="#keahlian" class="nav-link" data-section="keahlian">Keahlian</a>
-        <a href="#proyek" class="nav-link" data-section="proyek">Proyek</a>
-        <a href="#pendidikan" class="nav-link" data-section="pendidikan">Pendidikan</a>
-        <a href="#kontak" class="nav-link" data-section="kontak">Kontak</a>
+        <a href="#hero" class="nav-link is-active" data-section="hero" data-i18n="nav.home">Beranda</a>
+        <a href="#tentang" class="nav-link" data-section="tentang" data-i18n="nav.about">Tentang</a>
+        <a href="#pengalaman" class="nav-link" data-section="pengalaman" data-i18n="nav.experience">Pengalaman</a>
+        <a href="#keahlian" class="nav-link" data-section="keahlian" data-i18n="nav.skills">Keahlian</a>
+        <a href="#proyek" class="nav-link" data-section="proyek" data-i18n="nav.projects">Proyek</a>
+        <a href="#pendidikan" class="nav-link" data-section="pendidikan" data-i18n="nav.education">Pendidikan</a>
+        <a href="#kontak" class="nav-link" data-section="kontak" data-i18n="nav.contact">Kontak</a>
       </nav>
 
-      <button
-        type="button"
-        class="theme-toggle glass-icon-btn"
-        id="theme-toggle"
-        aria-label="Ganti ke mode terang"
-        title="Ganti tema Dark/Light"
-      >
-        <span class="theme-icon icon-sun" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-        </span>
-        <span class="theme-icon icon-moon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-          </svg>
-        </span>
-      </button>
+      <div class="nav-controls">
+        <!-- ID / EN Language Toggle -->
+        <div class="lang-toggle" role="group" aria-label="Pilih bahasa" id="lang-toggle">
+          <button
+            type="button"
+            class="lang-btn is-active"
+            data-lang="id"
+            aria-pressed="true"
+          >ID</button>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <button
+            type="button"
+            class="lang-btn"
+            data-lang="en"
+            aria-pressed="false"
+          >EN</button>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button
+          type="button"
+          class="icon-btn theme-toggle"
+          id="theme-toggle"
+          aria-label="Ganti ke mode terang"
+          title="Ganti tema Dark/Light"
+        >
+          <span class="theme-icon icon-sun" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+          </span>
+          <span class="theme-icon icon-moon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -150,218 +130,141 @@
     <!-- 1. HERO SECTION -->
     <section id="hero" class="hero-section section-target" aria-labelledby="hero-title">
       <div class="container hero-layout">
-        <div class="hero-content reveal">
-          <div class="hero-top-row">
-            <div class="hero-monogram glass-icon-box" aria-hidden="true">
-              <span>AN</span>
-            </div>
-            <div class="status-pill glass-pill">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span class="mono">Open to Collaboration &amp; Internship</span>
-            </div>
+        <div class="hero-content">
+          <div class="hero-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="mono" data-i18n="hero.status">Terbuka untuk peluang NOC, Network Support &amp; IT Infrastructure</span>
           </div>
 
           <h1 id="hero-title" class="hero-title">Aziz Nurhidayat</h1>
 
-          <p class="hero-headline">
-            Mahasiswa Sistem Telekomunikasi <span class="headline-sep" aria-hidden="true">|</span> Universitas Pendidikan Indonesia
+          <p class="hero-headline" data-i18n="hero.headline">
+            Network Engineer, IT Infrastructure &amp; Technical Support
           </p>
 
-          <p class="hero-bio">
-            Mahasiswa Sistem Telekomunikasi di Universitas Pendidikan Indonesia yang tertarik membangun solusi praktis di bidang telekomunikasi, infrastruktur server mandiri, implementasi teknologi, dan Internet of Things (IoT).
+          <p class="hero-affiliation" data-i18n="hero.affiliation">
+            Universitas Pendidikan Indonesia (UPI) — Program Studi Sistem Telekomunikasi
           </p>
 
-          <div class="hero-focus mono" aria-label="Fokus bidang">
-            <span class="focus-group">
-              <span>Telekomunikasi</span>
-              <span class="focus-dot" aria-hidden="true">·</span>
-              <span>Jaringan</span>
-            </span>
-            <span class="focus-dot focus-sep-mid" aria-hidden="true">·</span>
-            <span class="focus-group">
-              <span>Server Mandiri</span>
-              <span class="focus-dot" aria-hidden="true">·</span>
-              <span>IoT</span>
-            </span>
-          </div>
+          <p class="hero-bio" data-i18n="hero.bio">
+            Mahasiswa tingkat akhir Sistem Telekomunikasi dengan pengalaman magang di Telkomsel dan Disnakertrans Purwakarta dalam dokumentasi jaringan akses FTTH, pemetaan spasial ODP (MySIIS), validasi data, serta dukungan teknis IT.
+          </p>
 
           <div class="hero-actions">
-            <a href="#proyek" class="glass-btn glass-btn-primary">
-              <span>Lihat Proyek</span>
+            <a href="#proyek" class="btn btn-primary">
+              <span data-i18n="hero.ctaProjects">Lihat Proyek</span>
               <svg class="btn-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14"></path>
                 <path d="m12 5 7 7-7 7"></path>
               </svg>
             </a>
-            <a href="#kontak" class="glass-btn glass-btn-secondary">
-              <svg class="btn-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <a href="#kontak" class="btn btn-secondary">
+              <svg class="btn-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect width="20" height="16" x="2" y="4" rx="2"></rect>
                 <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
               </svg>
-              <span>Hubungi Saya</span>
+              <span data-i18n="hero.ctaContact">Hubungi Saya</span>
             </a>
           </div>
         </div>
 
-        <!-- Subtle Glass Signal Console Visual (decorative engineering emblem, no fake metrics) -->
-        <aside class="hero-visual reveal reveal-delay-1" aria-hidden="true">
-          <div class="signal-panel glass-surface glass-specular">
-            <div class="signal-panel-header">
-              <div class="signal-brand-chip">
-                <span class="glass-icon-box icon-xs">
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path>
-                    <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path>
-                    <circle cx="12" cy="12" r="2"></circle>
-                    <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path>
-                    <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path>
-                  </svg>
-                </span>
-                <span class="mono signal-label">RF · SIGNAL PROFILE</span>
-              </div>
-              <span class="signal-dots">
-                <i></i><i></i><i></i>
-              </span>
+        <!-- Clean Technical Summary Panel -->
+        <aside class="hero-visual" aria-label="Ringkasan profil teknis">
+          <div class="surface-card profile-panel">
+            <div class="panel-header">
+              <span class="mono panel-label" data-i18n="hero.panelLabel">PROFIL · TELEKOMUNIKASI</span>
+              <span class="panel-meta mono">UPI</span>
             </div>
 
-            <div class="signal-wave-stage">
-              <svg viewBox="0 0 360 170" fill="none" class="signal-svg">
+            <div class="signal-frame" aria-hidden="true">
+              <svg viewBox="0 0 360 150" fill="none" class="signal-svg">
                 <defs>
-                  <linearGradient id="sigFill" x1="0" y1="0" x2="0" y2="170" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.28" />
+                  <linearGradient id="sigFill" x1="0" y1="0" x2="0" y2="150" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.18" />
                     <stop offset="100%" stop-color="#22d3ee" stop-opacity="0" />
                   </linearGradient>
                   <linearGradient id="sigStroke" x1="0" y1="0" x2="360" y2="0" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#22d3ee" />
-                    <stop offset="55%" stop-color="#3b82f6" />
-                    <stop offset="100%" stop-color="#818cf8" />
+                    <stop offset="60%" stop-color="#3b82f6" />
+                    <stop offset="100%" stop-color="#60a5fa" />
                   </linearGradient>
                 </defs>
-                <!-- subtle horizontal reference lines -->
-                <line x1="16" y1="45" x2="344" y2="45" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="4 6" />
-                <line x1="16" y1="88" x2="344" y2="88" stroke="currentColor" stroke-opacity="0.16" />
-                <line x1="16" y1="131" x2="344" y2="131" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="4 6" />
-                <!-- subtle vertical grid lines -->
-                <line x1="90" y1="20" x2="90" y2="150" stroke="currentColor" stroke-opacity="0.06" />
-                <line x1="180" y1="20" x2="180" y2="150" stroke="currentColor" stroke-opacity="0.06" />
-                <line x1="270" y1="20" x2="270" y2="150" stroke="currentColor" stroke-opacity="0.06" />
-                <!-- filled carrier envelope -->
+                <line x1="16" y1="38" x2="344" y2="38" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 6" />
+                <line x1="16" y1="78" x2="344" y2="78" stroke="currentColor" stroke-opacity="0.14" />
+                <line x1="16" y1="118" x2="344" y2="118" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 6" />
+                <line x1="90" y1="16" x2="90" y2="134" stroke="currentColor" stroke-opacity="0.05" />
+                <line x1="180" y1="16" x2="180" y2="134" stroke="currentColor" stroke-opacity="0.05" />
+                <line x1="270" y1="16" x2="270" y2="134" stroke="currentColor" stroke-opacity="0.05" />
                 <path
-                  d="M16 88 C42 88, 52 54, 78 54 C104 54, 114 122, 140 122 C166 122, 174 34, 200 34 C226 34, 236 136, 262 136 C288 136, 300 62, 326 62 C336 62, 340 76, 344 88 L344 150 L16 150 Z"
+                  d="M16 78 C42 78, 52 46, 78 46 C104 46, 114 108, 140 108 C166 108, 174 28, 200 28 C226 28, 236 120, 262 120 C288 120, 300 54, 326 54 C336 54, 340 66, 344 78 L344 134 L16 134 Z"
                   fill="url(#sigFill)"
                 />
-                <!-- main signal trace -->
                 <path
-                  class="signal-trace"
-                  d="M16 88 C42 88, 52 54, 78 54 C104 54, 114 122, 140 122 C166 122, 174 34, 200 34 C226 34, 236 136, 262 136 C288 136, 300 62, 326 62 C336 62, 340 76, 344 88"
+                  d="M16 78 C42 78, 52 46, 78 46 C104 46, 114 108, 140 108 C166 108, 174 28, 200 28 C226 28, 236 120, 262 120 C288 120, 300 54, 326 54 C336 54, 340 66, 344 78"
                   stroke="url(#sigStroke)"
-                  stroke-width="2.2"
+                  stroke-width="2"
                   stroke-linecap="round"
                 />
-                <!-- secondary harmonic wave -->
-                <path
-                  d="M16 88 C46 108, 70 68, 100 88 C130 108, 150 68, 180 88 C210 108, 230 68, 260 88 C290 108, 314 68, 344 88"
-                  stroke="#60a5fa"
-                  stroke-opacity="0.38"
-                  stroke-width="1.25"
-                  stroke-dasharray="3 5"
-                />
-                <!-- signal nodes -->
-                <circle cx="78" cy="54" r="3.5" fill="#22d3ee" />
-                <circle cx="200" cy="34" r="4" fill="#3b82f6" />
-                <circle cx="200" cy="34" r="9" stroke="#3b82f6" stroke-opacity="0.35" stroke-width="1.2" />
-                <circle cx="262" cy="136" r="3.5" fill="#818cf8" />
-                <circle cx="326" cy="62" r="3.5" fill="#22d3ee" />
+                <circle cx="78" cy="46" r="3" fill="#22d3ee" />
+                <circle cx="200" cy="28" r="3.5" fill="#3b82f6" />
+                <circle cx="262" cy="120" r="3" fill="#60a5fa" />
+                <circle cx="326" cy="54" r="3" fill="#22d3ee" />
               </svg>
             </div>
 
-            <div class="signal-domains">
-              <div class="signal-domain-item">
-                <span class="glass-icon-box icon-sm">
-                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                    <rect width="20" height="8" x="2" y="2" rx="2" ry="2"></rect>
-                    <rect width="20" height="8" x="2" y="14" rx="2" ry="2"></rect>
-                    <line x1="6" x2="6.01" y1="6" y2="6"></line>
-                    <line x1="6" x2="6.01" y1="18" y2="18"></line>
-                  </svg>
-                </span>
-                <div>
-                  <span class="domain-title">Server Mandiri</span>
-                  <span class="domain-sub mono">Flask · MariaDB</span>
-                </div>
+            <dl class="panel-specs">
+              <div class="spec-item">
+                <dt class="mono" data-i18n="hero.specExpLabel">Pengalaman</dt>
+                <dd data-i18n="hero.specExpValue">2 Magang · 10 Bulan</dd>
               </div>
-              <div class="signal-domain-item">
-                <span class="glass-icon-box icon-sm">
-                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                    <rect width="16" height="16" x="4" y="4" rx="2"></rect>
-                    <rect width="6" height="6" x="9" y="9" rx="1"></rect>
-                    <path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"></path>
-                  </svg>
-                </span>
-                <div>
-                  <span class="domain-title">IoT &amp; Embedded</span>
-                  <span class="domain-sub mono">ESP8266 · Sensor</span>
-                </div>
+              <div class="spec-item">
+                <dt class="mono" data-i18n="hero.specFieldLabel">Fokus Utama</dt>
+                <dd data-i18n="hero.specFieldValue">FTTH · ODP · IT Support</dd>
               </div>
-            </div>
+            </dl>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- 2. ABOUT & ENGINEERING FOCUS -->
+    <!-- 2. ABOUT SECTION -->
     <section id="tentang" class="section section-target" aria-labelledby="about-title">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow mono">01 / TENTANG</span>
-          <h2 id="about-title" class="section-title">Tentang &amp; Fokus Engineering</h2>
-          <p class="section-subtitle">
-            Pendekatan praktis dalam merancang solusi telekomunikasi, infrastruktur server mandiri, dan perangkat IoT.
-          </p>
+        <div class="section-header">
+          <span class="section-eyebrow mono" data-i18n="about.eyebrow">01 / TENTANG SAYA</span>
+          <h2 id="about-title" class="section-title" data-i18n="about.title">Tentang Saya</h2>
         </div>
 
         <div class="about-grid">
-          <article class="about-summary glass-surface glass-specular reveal">
-            <div class="about-summary-head">
-              <span class="glass-icon-box icon-md">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M2 20h.01"></path>
-                  <path d="M7 20v-4"></path>
-                  <path d="M12 20v-8"></path>
-                  <path d="M17 20V8"></path>
-                  <path d="M22 4v16"></path>
-                </svg>
-              </span>
-              <div>
-                <h3 class="card-heading">Ringkasan Profil</h3>
-                <p class="mono card-meta">Telekomunikasi · Jaringan · Server Mandiri · IoT</p>
-              </div>
-            </div>
-            <p class="about-text">
-              Saya adalah mahasiswa Program Studi Sistem Telekomunikasi di Universitas Pendidikan Indonesia yang menikmati proses mengubah konsep teknis menjadi sistem yang dapat digunakan secara nyata.
+          <article class="surface-card about-summary">
+            <p class="about-text" data-i18n="about.p1">
+              Mahasiswa tingkat akhir Sistem Telekomunikasi di Universitas Pendidikan Indonesia (UPI) yang memiliki pengalaman langsung dalam operasional infrastruktur jaringan dan dukungan teknis IT.
             </p>
-            <p class="about-text">
-              Ketertarikan saya mencakup pengelolaan infrastruktur server cloud pribadi di lingkungan Linux/Termux, perencanaan serta implementasi sarana berbasis teknologi di lapangan, hingga pengembangan prototipe keamanan berbasis mikrokontroler dan Internet of Things.
+            <p class="about-text" data-i18n="about.p2">
+              Melalui dua program magang selama masing-masing 5 bulan di Telkomsel dan Disnakertrans Purwakarta, saya telah memperoleh pengalaman praktis dalam dokumentasi jaringan akses FTTH, pemetaan spasial koordinat tiang Optical Distribution Point (ODP) menggunakan MySIIS, validasi data pelanggan, serta penanganan permasalahan perangkat keras dan administrasi sistem digital.
+            </p>
+            <p class="about-text" data-i18n="about.p3">
+              Saat ini, saya terbuka terhadap peluang karier tingkat pemula (entry-level) di bidang Network Operations Center (NOC), Network Support, Teknik Telekomunikasi, maupun Infrastruktur IT. Saya siap berkontribusi dalam mendukung pemeliharaan dan pengelolaan sistem jaringan agar tetap andal, stabil, dan optimal.
             </p>
           </article>
 
-          <div class="metrics-stack">
-            <div class="metric-card glass-surface glass-specular reveal reveal-delay-1">
-              <span class="glass-icon-box icon-md" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+          <div class="info-stack">
+            <div class="surface-card info-card">
+              <span class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
                   <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
                 </svg>
               </span>
-              <div class="metric-body">
-                <span class="metric-label mono">Program Studi</span>
-                <span class="metric-value">Sistem Telekomunikasi</span>
+              <div class="info-body">
+                <span class="info-label mono" data-i18n="about.info1Label">Program Studi</span>
+                <span class="info-value" data-i18n="about.info1Value">Sistem Telekomunikasi</span>
               </div>
             </div>
 
-            <div class="metric-card glass-surface glass-specular reveal reveal-delay-2">
-              <span class="glass-icon-box icon-md" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+            <div class="surface-card info-card">
+              <span class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
                   <line x1="3" x2="21" y1="22" y2="22"></line>
                   <line x1="6" x2="6" y1="18" y2="11"></line>
                   <line x1="10" x2="10" y1="18" y2="11"></line>
@@ -370,25 +273,23 @@
                   <polygon points="12 2 20 7 4 7"></polygon>
                 </svg>
               </span>
-              <div class="metric-body">
-                <span class="metric-label mono">Kampus</span>
-                <span class="metric-value">UPI</span>
-                <span class="metric-sub">Universitas Pendidikan Indonesia</span>
+              <div class="info-body">
+                <span class="info-label mono" data-i18n="about.info2Label">Kampus</span>
+                <span class="info-value">Universitas Pendidikan Indonesia (UPI)</span>
               </div>
             </div>
 
-            <div class="metric-card glass-surface glass-specular reveal reveal-delay-3">
-              <span class="glass-icon-box icon-md" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                  <polyline points="2 17 12 22 22 17"></polyline>
-                  <polyline points="2 12 12 17 22 12"></polyline>
+            <div class="surface-card info-card">
+              <span class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="14" x="2" y="7" rx="2" ry="2"></rect>
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
                 </svg>
               </span>
-              <div class="metric-body">
-                <span class="metric-label mono">Portofolio</span>
-                <span class="metric-value">3 Proyek Unggulan</span>
-                <span class="metric-sub">Server, Implementasi &amp; IoT</span>
+              <div class="info-body">
+                <span class="info-label mono" data-i18n="about.info3Label">Pengalaman Magang</span>
+                <span class="info-value" data-i18n="about.info3Value">Telkomsel &amp; Disnakertrans</span>
+                <span class="info-sub" data-i18n="about.info3Sub">Masing-masing 5 bulan</span>
               </div>
             </div>
           </div>
@@ -396,23 +297,88 @@
       </div>
     </section>
 
-    <!-- 3. SKILLS & TOOLCHAIN -->
+    <!-- 3. INTERNSHIP EXPERIENCE SECTION -->
+    <section id="pengalaman" class="section section-target" aria-labelledby="experience-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow mono" data-i18n="experience.eyebrow">02 / PENGALAMAN MAGANG</span>
+          <h2 id="experience-title" class="section-title" data-i18n="experience.title">Pengalaman Magang</h2>
+          <p class="section-subtitle" data-i18n="experience.subtitle">
+            Pengalaman praktik lapangan dalam operasional jaringan akses telekomunikasi dan dukungan teknis layanan publik.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-rail" aria-hidden="true"></div>
+
+          <!-- Experience 1 -->
+          <article class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true">
+              <span class="marker-dot"></span>
+            </div>
+
+            <div class="surface-card timeline-card">
+              <div class="timeline-card-top">
+                <div>
+                  <h3 class="timeline-company">PT. Telekomunikasi Selular</h3>
+                  <p class="timeline-role" data-i18n="experience.exp1.role">Access Network &amp; Infrastructure</p>
+                </div>
+                <span class="mono timeline-duration" data-i18n="experience.exp1.meta">5 Bulan · Karawang</span>
+              </div>
+
+              <ul class="timeline-list">
+                <li data-i18n="experience.exp1.b1">Mengelola dan memvalidasi basis data pelanggan layanan internet broadband tetap (fixed broadband) IndiHome guna memastikan keakuratan data dan kesiapan layanan.</li>
+                <li data-i18n="experience.exp1.b2">Melakukan input dan pemetaan data spasial koordinat tiang Optical Distribution Point (ODP) untuk mendukung inventarisasi infrastruktur jaringan yang sudah ada serta perencanaan pembangunan jaringan baru.</li>
+                <li data-i18n="experience.exp1.b3">Melaksanakan verifikasi data pelanggan dan pemeriksaan kelayakan jaringan menggunakan platform geospasial internal Telkom/Telkomsel, yaitu MySIIS.</li>
+                <li data-i18n="experience.exp1.b4">Berkoordinasi dengan teknisi lapangan dan engineer jaringan untuk memastikan dokumentasi jaringan akses serat optik (fiber optik) tetap akurat dan mutakhir.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Experience 2 -->
+          <article class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true">
+              <span class="marker-dot"></span>
+            </div>
+
+            <div class="surface-card timeline-card">
+              <div class="timeline-card-top">
+                <div>
+                  <h3 class="timeline-company">Dinas Ketenagakerjaan dan Transmigrasi</h3>
+                  <p class="timeline-role" data-i18n="experience.exp2.role">IT Support &amp; Public Service Operations</p>
+                </div>
+                <span class="mono timeline-duration" data-i18n="experience.exp2.meta">5 Bulan · Purwakarta</span>
+              </div>
+
+              <ul class="timeline-list">
+                <li data-i18n="experience.exp2.b1">Memfasilitasi proses penerbitan dan pencetakan Kartu Identitas Pencari Kerja (Kartu Kuning / AK-1) bagi masyarakat pencari kerja di wilayah setempat.</li>
+                <li data-i18n="experience.exp2.b2">Memberikan bantuan teknis serta dukungan verifikasi akun kepada pengguna dalam mengakses dan menggunakan portal digital SIAPkerja milik Kementerian Ketenagakerjaan.</li>
+                <li data-i18n="experience.exp2.b3">Melakukan identifikasi dan penanganan permasalahan perangkat keras, perangkat lunak, serta perangkat pendukung, khususnya troubleshooting komputer kantor dan printer berkapasitas tinggi, guna memastikan kelancaran operasional pelayanan publik sehari-hari.</li>
+                <li data-i18n="experience.exp2.b4">Memverifikasi kelengkapan dokumen pemohon serta mengelola dan memelihara keakuratan data digital dalam sistem basis data ketenagakerjaan.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SKILLS & TOOLCHAIN -->
     <section id="keahlian" class="section section-target" aria-labelledby="skills-title">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow mono">02 / KEAHLIAN</span>
-          <h2 id="skills-title" class="section-title">Skills &amp; Toolchain</h2>
-          <p class="section-subtitle">
-            Area kompetensi teknis dan perangkat kerja yang digunakan dalam eksplorasi akademik maupun proyek praktis.
+        <div class="section-header">
+          <span class="section-eyebrow mono" data-i18n="skills.eyebrow">03 / KEAHLIAN</span>
+          <h2 id="skills-title" class="section-title" data-i18n="skills.title">Keahlian &amp; Perangkat</h2>
+          <p class="section-subtitle" data-i18n="skills.subtitle">
+            Kompetensi teknis dan tools yang digunakan selama magang, perkuliahan, dan proyek mandiri.
           </p>
         </div>
 
         <div class="skills-grid">
-          <!-- Group 1: Telekomunikasi -->
-          <article class="skill-card glass-surface glass-specular reveal">
+          <!-- Group 1 -->
+          <article class="surface-card skill-card">
             <div class="skill-card-head">
-              <span class="glass-icon-box icon-md accent-cyan" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+              <span class="icon-box accent-cyan" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path>
                   <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path>
                   <circle cx="12" cy="12" r="2"></circle>
@@ -421,23 +387,24 @@
                 </svg>
               </span>
               <div>
-                <h3 class="card-heading">Telekomunikasi</h3>
-                <p class="mono card-meta">SIGNAL &amp; NETWORK</p>
+                <h3 class="card-heading" data-i18n="skills.g1Title">Jaringan &amp; Telekomunikasi</h3>
+                <p class="mono card-meta" data-i18n="skills.g1Meta">ACCESS &amp; FTTH</p>
               </div>
             </div>
-            <div class="chip-group">
-              <span class="glass-chip">Sistem Telekomunikasi</span>
-              <span class="glass-chip">Jaringan Komputer</span>
-              <span class="glass-chip">Dasar Komunikasi RF</span>
-              <span class="glass-chip">Konektivitas &amp; Topologi</span>
+            <div class="tag-list">
+              <span class="tag" data-i18n="skills.g1t1">Jaringan Akses FTTH</span>
+              <span class="tag mono-tag">ODP Mapping</span>
+              <span class="tag mono-tag">MySIIS</span>
+              <span class="tag" data-i18n="skills.g1t4">Jaringan Komputer</span>
+              <span class="tag" data-i18n="skills.g1t5">Sistem Telekomunikasi</span>
             </div>
           </article>
 
-          <!-- Group 2: Server & Cloud -->
-          <article class="skill-card glass-surface glass-specular reveal reveal-delay-1">
+          <!-- Group 2 -->
+          <article class="surface-card skill-card">
             <div class="skill-card-head">
-              <span class="glass-icon-box icon-md accent-blue" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+              <span class="icon-box accent-blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
                   <rect width="20" height="8" x="2" y="2" rx="2" ry="2"></rect>
                   <rect width="20" height="8" x="2" y="14" rx="2" ry="2"></rect>
                   <line x1="6" x2="6.01" y1="6" y2="6"></line>
@@ -445,253 +412,242 @@
                 </svg>
               </span>
               <div>
-                <h3 class="card-heading">Server &amp; Cloud</h3>
-                <p class="mono card-meta">SELF-HOSTED STACK</p>
+                <h3 class="card-heading" data-i18n="skills.g2Title">Server &amp; Cloud</h3>
+                <p class="mono card-meta" data-i18n="skills.g2Meta">SELF-HOSTED STACK</p>
               </div>
             </div>
-            <div class="chip-group">
-              <span class="glass-chip mono-chip">Python</span>
-              <span class="glass-chip mono-chip">Flask</span>
-              <span class="glass-chip mono-chip">MariaDB</span>
-              <span class="glass-chip mono-chip">Termux</span>
-              <span class="glass-chip">Server Cloud Mandiri</span>
+            <div class="tag-list">
+              <span class="tag mono-tag">Python</span>
+              <span class="tag mono-tag">Flask</span>
+              <span class="tag mono-tag">MariaDB</span>
+              <span class="tag mono-tag">Termux</span>
+              <span class="tag mono-tag">Linux CLI</span>
             </div>
           </article>
 
-          <!-- Group 3: IoT & Embedded -->
-          <article class="skill-card glass-surface glass-specular reveal reveal-delay-2">
+          <!-- Group 3 -->
+          <article class="surface-card skill-card">
             <div class="skill-card-head">
-              <span class="glass-icon-box icon-md accent-indigo" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+              <span class="icon-box accent-cyan" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
                   <rect width="16" height="16" x="4" y="4" rx="2"></rect>
                   <rect width="6" height="6" x="9" y="9" rx="1"></rect>
                   <path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"></path>
                 </svg>
               </span>
               <div>
-                <h3 class="card-heading">IoT &amp; Embedded</h3>
-                <p class="mono card-meta">HARDWARE &amp; SENSOR</p>
+                <h3 class="card-heading" data-i18n="skills.g3Title">IoT &amp; Embedded</h3>
+                <p class="mono card-meta" data-i18n="skills.g3Meta">HARDWARE &amp; SENSOR</p>
               </div>
             </div>
-            <div class="chip-group">
-              <span class="glass-chip mono-chip">ESP8266</span>
-              <span class="glass-chip">Vibration Sensor</span>
-              <span class="glass-chip">Internet of Things (IoT)</span>
-              <span class="glass-chip">Embedded Systems</span>
+            <div class="tag-list">
+              <span class="tag mono-tag">ESP8266</span>
+              <span class="tag">Vibration Sensor</span>
+              <span class="tag">Internet of Things (IoT)</span>
+              <span class="tag">Embedded Systems</span>
             </div>
           </article>
 
-          <!-- Group 4: Perangkat & Sistem -->
-          <article class="skill-card glass-surface glass-specular reveal reveal-delay-3">
+          <!-- Group 4 -->
+          <article class="surface-card skill-card">
             <div class="skill-card-head">
-              <span class="glass-icon-box icon-md accent-cyan" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+              <span class="icon-box accent-blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="4 17 10 11 4 5"></polyline>
                   <line x1="12" x2="20" y1="19" y2="19"></line>
                 </svg>
               </span>
               <div>
-                <h3 class="card-heading">Perangkat &amp; Sistem</h3>
-                <p class="mono card-meta">CLI &amp; DEPLOYMENT</p>
+                <h3 class="card-heading" data-i18n="skills.g4Title">IT Support &amp; Operasional</h3>
+                <p class="mono card-meta" data-i18n="skills.g4Meta">SUPPORT &amp; DATA</p>
               </div>
             </div>
-            <div class="chip-group">
-              <span class="glass-chip mono-chip">Linux CLI</span>
-              <span class="glass-chip">Infrastruktur Teknologi</span>
-              <span class="glass-chip">Perencanaan Sistem</span>
-              <span class="glass-chip">Implementasi Lapangan</span>
+            <div class="tag-list">
+              <span class="tag" data-i18n="skills.g4t1">Troubleshooting Hardware &amp; Software</span>
+              <span class="tag" data-i18n="skills.g4t2">Validasi Data Pelanggan</span>
+              <span class="tag" data-i18n="skills.g4t3">Administrasi Sistem Digital</span>
+              <span class="tag" data-i18n="skills.g4t4">Implementasi Lapangan</span>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 4. FEATURED PROJECTS -->
+    <!-- 5. FEATURED PROJECTS (3 existing projects preserved) -->
     <section id="proyek" class="section section-target" aria-labelledby="projects-title">
       <div class="container">
-        <div class="section-header section-header-row reveal">
-          <div>
-            <span class="section-eyebrow mono">03 / PROYEK</span>
-            <h2 id="projects-title" class="section-title">Proyek Unggulan</h2>
-            <p class="section-subtitle">
-              Pilih kategori atau klik kartu proyek untuk melihat ringkasan teknis dan daftar tools.
-            </p>
-          </div>
+        <div class="section-header">
+          <span class="section-eyebrow mono" data-i18n="projects.eyebrow">04 / PROYEK</span>
+          <h2 id="projects-title" class="section-title" data-i18n="projects.title">Proyek Unggulan</h2>
+          <p class="section-subtitle" data-i18n="projects.subtitle">
+            Pilih kategori atau klik kartu proyek untuk melihat ringkasan teknis dan daftar tools.
+          </p>
         </div>
 
-        <!-- Sliding Glass Filter Tabs -->
-        <div class="filter-bar-wrap reveal">
-          <div class="filter-bar glass-surface" role="tablist" aria-label="Filter kategori proyek" id="project-filters">
+        <!-- Category Filter Tabs -->
+        <div class="filter-bar-wrap">
+          <div class="filter-bar" role="tablist" aria-label="Filter kategori proyek" id="project-filters">
             <span class="filter-indicator" id="filter-indicator" aria-hidden="true"></span>
             <button
               type="button"
               class="filter-tab is-active"
               role="tab"
               aria-selected="true"
-              data-filter="Semua"
-            >
-              Semua
-            </button>
+              data-filter="all"
+              data-i18n="projects.filterAll"
+            >Semua</button>
             <button
               type="button"
               class="filter-tab"
               role="tab"
               aria-selected="false"
-              data-filter="Server & Cloud"
-            >
-              Server &amp; Cloud
-            </button>
+              data-filter="server"
+              data-i18n="projects.filterServer"
+            >Server &amp; Cloud</button>
             <button
               type="button"
               class="filter-tab"
               role="tab"
               aria-selected="false"
-              data-filter="Implementasi Teknologi"
-            >
-              Implementasi Teknologi
-            </button>
+              data-filter="implementation"
+              data-i18n="projects.filterImpl"
+            >Implementasi Teknologi</button>
             <button
               type="button"
               class="filter-tab"
               role="tab"
               aria-selected="false"
-              data-filter="IoT & Embedded"
-            >
-              IoT &amp; Embedded
-            </button>
+              data-filter="iot"
+              data-i18n="projects.filterIot"
+            >IoT &amp; Embedded</button>
           </div>
         </div>
 
-        <!-- Projects Grid (populated dynamically from script.js for single source of truth) -->
+        <!-- Projects Grid (populated dynamically from script.js) -->
         <div class="projects-grid" id="projects-grid" aria-live="polite"></div>
       </div>
     </section>
 
-    <!-- 5. PENDIDIKAN -->
+    <!-- 6. EDUCATION -->
     <section id="pendidikan" class="section section-target" aria-labelledby="education-title">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow mono">04 / PENDIDIKAN</span>
-          <h2 id="education-title" class="section-title">Pendidikan</h2>
-          <p class="section-subtitle">
-            Latar belakang akademik yang menjadi fondasi pemahaman telekomunikasi dan rekayasa sistem.
+        <div class="section-header">
+          <span class="section-eyebrow mono" data-i18n="education.eyebrow">05 / PENDIDIKAN</span>
+          <h2 id="education-title" class="section-title" data-i18n="education.title">Pendidikan</h2>
+          <p class="section-subtitle" data-i18n="education.subtitle">
+            Latar belakang akademik di bidang telekomunikasi dan infrastruktur jaringan.
           </p>
         </div>
 
-        <div class="timeline reveal">
-          <div class="timeline-rail" aria-hidden="true"></div>
-
-          <article class="timeline-item">
-            <div class="timeline-node glass-icon-box accent-cyan" aria-hidden="true">
+        <article class="surface-card edu-card">
+          <div class="edu-card-top">
+            <span class="icon-box accent-cyan" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
                 <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
               </svg>
+            </span>
+            <div class="edu-heading">
+              <span class="mono edu-degree" data-i18n="education.degree">Program Sarjana (S1)</span>
+              <h3 class="edu-school">Universitas Pendidikan Indonesia (UPI)</h3>
+              <p class="edu-program" data-i18n="education.program">Program Studi Sistem Telekomunikasi</p>
             </div>
-
-            <div class="timeline-card glass-surface glass-specular">
-              <div class="timeline-card-top">
-                <div>
-                  <span class="glass-badge mono">Program Sarjana</span>
-                  <h3 class="timeline-title">Universitas Pendidikan Indonesia</h3>
-                  <p class="timeline-program">Program Studi Sistem Telekomunikasi</p>
-                </div>
-                <span class="status-pill compact glass-pill">
-                  <span class="status-dot" aria-hidden="true"></span>
-                  <span class="mono">Mahasiswa</span>
-                </span>
-              </div>
-              <p class="timeline-desc">
-                Mempelajari fondasi sistem telekomunikasi dan jaringan, dengan fokus minat praktis pada server mandiri, implementasi teknologi lapangan, serta pengembangan prototipe Internet of Things (IoT).
-              </p>
-              <div class="chip-group">
-                <span class="glass-chip">Telekomunikasi</span>
-                <span class="glass-chip">Jaringan</span>
-                <span class="glass-chip">Server Mandiri</span>
-                <span class="glass-chip">IoT</span>
-              </div>
-            </div>
-          </article>
-        </div>
+            <span class="mono edu-status" data-i18n="education.status">Mahasiswa Tingkat Akhir</span>
+          </div>
+          <p class="edu-desc" data-i18n="education.desc">
+            Mempelajari sistem telekomunikasi, jaringan komputer, transmisi sinyal, dan infrastruktur TI dengan fokus terapan pada jaringan akses FTTH, server mandiri, serta prototipe Internet of Things (IoT).
+          </p>
+        </article>
       </div>
     </section>
 
-    <!-- 6. CONTACT -->
+    <!-- 7. CONTACT -->
     <section id="kontak" class="section section-target" aria-labelledby="contact-title">
       <div class="container">
-        <div class="contact-card glass-surface glass-specular reveal">
+        <div class="surface-card contact-card">
           <div class="contact-content">
-            <span class="section-eyebrow mono">05 / KONTAK</span>
-            <h2 id="contact-title" class="section-title">Mari Terhubung &amp; Berkolaborasi</h2>
-            <p class="contact-desc">
-              Terbuka untuk diskusi seputar proyek telekomunikasi, infrastruktur server mandiri, implementasi teknologi, IoT, maupun kesempatan kolaborasi dan magang.
+            <span class="section-eyebrow mono" data-i18n="contact.eyebrow">06 / KONTAK</span>
+            <h2 id="contact-title" class="section-title" data-i18n="contact.title">Kontak &amp; Kolaborasi</h2>
+            <p class="contact-desc" data-i18n="contact.desc">
+              Terbuka untuk peluang kerja entry-level di bidang NOC, Network Support, Teknik Telekomunikasi, IT Infrastructure, maupun diskusi proyek teknis.
             </p>
 
-            <div class="email-copy-row">
-              <div class="email-display glass-inset">
-                <span class="glass-icon-box icon-xs" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
-                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-                  </svg>
-                </span>
-                <!-- PLACEHOLDER EMAIL: Ubah di PORTFOLIO_CONFIG pada script.js -->
-                <span class="email-text mono" id="contact-email-text">aziz.nurhidayat@example.com</span>
+            <div class="contact-channels">
+              <!-- Email Channel -->
+              <div class="channel-row">
+                <div class="channel-info">
+                  <span class="channel-label mono" data-i18n="contact.emailLabel">Email</span>
+                  <span class="channel-value mono" id="contact-email-text">aziznurhidayatt@gmail.com</span>
+                </div>
+                <div class="channel-actions">
+                  <button type="button" class="btn btn-primary btn-sm" id="copy-email-btn">
+                    <svg class="btn-icon copy-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                    </svg>
+                    <svg class="btn-icon check-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span id="copy-email-label" data-i18n="contact.copyEmail">Salin Email</span>
+                  </button>
+                  <a href="mailto:aziznurhidayatt@gmail.com" class="btn btn-secondary btn-sm" id="mailto-link">
+                    <span data-i18n="contact.sendEmail">Kirim Email</span>
+                    <svg class="btn-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7 7h10v10"></path>
+                      <path d="M7 17 17 7"></path>
+                    </svg>
+                  </a>
+                </div>
               </div>
 
-              <div class="contact-buttons">
-                <button type="button" class="glass-btn glass-btn-primary" id="copy-email-btn">
-                  <svg class="btn-icon copy-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
-                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
-                  </svg>
-                  <svg class="btn-icon check-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                  <span id="copy-email-label">Salin Email</span>
-                </button>
-
-                <a
-                  href="mailto:aziz.nurhidayat@example.com"
-                  class="glass-btn glass-btn-secondary"
-                  id="mailto-link"
-                >
-                  <span>Kirim Email</span>
-                  <svg class="btn-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M7 7h10v10"></path>
-                    <path d="M7 17 17 7"></path>
-                  </svg>
-                </a>
+              <!-- Phone / WhatsApp Channel -->
+              <div class="channel-row">
+                <div class="channel-info">
+                  <span class="channel-label mono" data-i18n="contact.phoneLabel">No. HP / WhatsApp</span>
+                  <span class="channel-value mono" id="contact-phone-text">0882000507216</span>
+                </div>
+                <div class="channel-actions">
+                  <button type="button" class="btn btn-secondary btn-sm" id="copy-phone-btn">
+                    <svg class="btn-icon copy-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                    </svg>
+                    <svg class="btn-icon check-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span id="copy-phone-label" data-i18n="contact.copyPhone">Salin Nomor</span>
+                  </button>
+                  <a href="tel:+62882000507216" class="btn btn-secondary btn-sm" id="tel-link">
+                    <span data-i18n="contact.call">Telepon</span>
+                  </a>
+                  <a
+                    href="https://wa.me/62882000507216"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-whatsapp btn-sm"
+                    id="whatsapp-link"
+                  >
+                    <span>WhatsApp</span>
+                    <svg class="btn-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7 7h10v10"></path>
+                      <path d="M7 17 17 7"></path>
+                    </svg>
+                  </a>
+                </div>
               </div>
             </div>
-            <p class="contact-note mono">
-              * Alamat email &amp; tautan sosial di atas adalah placeholder editable yang dapat diganti di <code>script.js</code>.
-            </p>
           </div>
 
           <div class="social-grid" aria-label="Tautan sosial media">
-            <!-- PLACEHOLDER GITHUB: Ubah URL di script.js -->
-            <a href="#" class="social-card glass-inset glass-specular" id="social-github" data-placeholder-label="GitHub">
-              <span class="glass-icon-box icon-lg" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
-                  <path d="M9 18c-4.51 2-5-2-7-2"></path>
-                </svg>
-              </span>
-              <div class="social-meta">
-                <span class="social-name">GitHub</span>
-                <span class="social-handle mono">Placeholder · #</span>
-              </div>
-              <svg class="social-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M7 7h10v10"></path>
-                <path d="M7 17 17 7"></path>
-              </svg>
-            </a>
-
-            <!-- PLACEHOLDER LINKEDIN: Ubah URL di script.js -->
-            <a href="#" class="social-card glass-inset glass-specular" id="social-linkedin" data-placeholder-label="LinkedIn">
-              <span class="glass-icon-box icon-lg" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <a
+              href="https://www.linkedin.com/in/aziznurhidayat?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-card"
+              id="social-linkedin"
+            >
+              <span class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
                   <rect width="4" height="12" x="2" y="9"></rect>
                   <circle cx="4" cy="4" r="2"></circle>
@@ -699,7 +655,30 @@
               </span>
               <div class="social-meta">
                 <span class="social-name">LinkedIn</span>
-                <span class="social-handle mono">Placeholder · #</span>
+                <span class="social-handle mono">linkedin.com/in/aziznurhidayat</span>
+              </div>
+              <svg class="social-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 7h10v10"></path>
+                <path d="M7 17 17 7"></path>
+              </svg>
+            </a>
+
+            <a
+              href="https://github.com/Neyooqt"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-card"
+              id="social-github"
+            >
+              <span class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                  <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                </svg>
+              </span>
+              <div class="social-meta">
+                <span class="social-name">GitHub</span>
+                <span class="social-handle mono">github.com/Neyooqt</span>
               </div>
               <svg class="social-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M7 7h10v10"></path>
@@ -716,14 +695,14 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <span class="monogram-pill glass-icon-box icon-sm" aria-hidden="true">AN</span>
+        <span class="monogram-box icon-sm" aria-hidden="true">AN</span>
         <div>
           <p class="footer-copy">&copy; <span id="footer-year">2026</span> Aziz Nurhidayat</p>
-          <p class="footer-sub mono">Sistem Telekomunikasi · Universitas Pendidikan Indonesia</p>
+          <p class="footer-sub mono" data-i18n="footer.subtitle">Sistem Telekomunikasi · Universitas Pendidikan Indonesia</p>
         </div>
       </div>
 
-      <a href="#hero" class="back-top-btn glass-icon-btn" aria-label="Kembali ke atas" title="Kembali ke atas">
+      <a href="#hero" class="icon-btn back-top-btn" id="back-top-btn" aria-label="Kembali ke atas" title="Kembali ke atas">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="m18 15-6-6-6 6"></path>
         </svg>
@@ -731,49 +710,48 @@
     </div>
   </footer>
 
-  <!-- Mobile Bottom Floating Glass Dock -->
-  <nav class="mobile-dock glass-surface" aria-label="Navigasi seluler" id="mobile-dock">
+  <!-- Mobile Bottom Sticky Dock (glass layer 1 on mobile) -->
+  <nav class="mobile-dock" aria-label="Navigasi seluler" id="mobile-dock">
     <span class="dock-indicator" id="mobile-nav-indicator" aria-hidden="true"></span>
-    <a href="#hero" class="dock-link is-active" data-section="hero" aria-label="Beranda">
+    <a href="#hero" class="dock-link is-active" data-section="hero">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
         <polyline points="9 22 9 12 15 12 15 22"></polyline>
       </svg>
-      <span>Beranda</span>
+      <span data-i18n="nav.home">Beranda</span>
     </a>
-    <a href="#tentang" class="dock-link" data-section="tentang" aria-label="Tentang">
+    <a href="#tentang" class="dock-link" data-section="tentang">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
         <circle cx="12" cy="7" r="4"></circle>
       </svg>
-      <span>Tentang</span>
+      <span data-i18n="nav.about">Tentang</span>
     </a>
-    <a href="#keahlian" class="dock-link" data-section="keahlian" aria-label="Keahlian">
+    <a href="#pengalaman" class="dock-link" data-section="pengalaman">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect width="16" height="16" x="4" y="4" rx="2"></rect>
-        <rect width="6" height="6" x="9" y="9" rx="1"></rect>
-        <path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"></path>
+        <rect width="20" height="14" x="2" y="7" rx="2" ry="2"></rect>
+        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
       </svg>
-      <span>Keahlian</span>
+      <span data-i18n="nav.experienceShort">Magang</span>
     </a>
-    <a href="#proyek" class="dock-link" data-section="proyek" aria-label="Proyek">
+    <a href="#proyek" class="dock-link" data-section="proyek">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
         <polyline points="2 17 12 22 22 17"></polyline>
         <polyline points="2 12 12 17 22 12"></polyline>
       </svg>
-      <span>Proyek</span>
+      <span data-i18n="nav.projects">Proyek</span>
     </a>
-    <a href="#kontak" class="dock-link" data-section="kontak" aria-label="Kontak">
+    <a href="#kontak" class="dock-link" data-section="kontak">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <rect width="20" height="16" x="2" y="4" rx="2"></rect>
         <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
       </svg>
-      <span>Kontak</span>
+      <span data-i18n="nav.contact">Kontak</span>
     </a>
   </nav>
 
-  <!-- Project Detail Glass Modal -->
+  <!-- Project Detail Modal (active glass layer on backdrop only) -->
   <div
     class="modal-backdrop"
     id="project-modal"
@@ -783,12 +761,12 @@
     aria-hidden="true"
     hidden
   >
-    <div class="modal-dialog glass-modal">
+    <div class="modal-dialog">
       <div class="modal-header">
-        <span class="glass-badge mono" id="modal-category">Kategori</span>
+        <span class="badge mono" id="modal-category">Kategori</span>
         <button
           type="button"
-          class="modal-close glass-icon-btn"
+          class="icon-btn modal-close"
           id="modal-close-btn"
           aria-label="Tutup detail proyek"
         >
@@ -805,31 +783,31 @@
         <h3 id="modal-title" class="modal-title"></h3>
 
         <div class="modal-section">
-          <h4 class="modal-label mono">Ringkasan Proyek</h4>
+          <h4 class="modal-label mono" data-i18n="modal.summaryLabel">Ringkasan Proyek</h4>
           <p id="modal-description" class="modal-text"></p>
         </div>
 
         <div class="modal-section">
-          <h4 class="modal-label mono">Peran &amp; Fokus Teknis</h4>
+          <h4 class="modal-label mono" data-i18n="modal.focusLabel">Peran &amp; Fokus Teknis</h4>
           <p id="modal-focus" class="modal-text"></p>
         </div>
 
         <div class="modal-section">
-          <h4 class="modal-label mono">Tools &amp; Teknologi</h4>
-          <div class="chip-group" id="modal-tools"></div>
+          <h4 class="modal-label mono" data-i18n="modal.toolsLabel">Tools &amp; Teknologi</h4>
+          <div class="tag-list" id="modal-tools"></div>
         </div>
       </div>
 
       <div class="modal-footer">
-        <a href="#" class="glass-btn glass-btn-secondary" id="modal-github-link" data-placeholder-label="GitHub Proyek">
+        <a href="#" class="btn btn-secondary" id="modal-github-link" data-placeholder-label="GitHub Proyek">
           <svg class="btn-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
             <path d="M9 18c-4.51 2-5-2-7-2"></path>
           </svg>
           <span>GitHub</span>
         </a>
-        <a href="#" class="glass-btn glass-btn-primary" id="modal-demo-link" data-placeholder-label="Demo Proyek">
-          <span>Demo / Dokumentasi</span>
+        <a href="#" class="btn btn-primary" id="modal-demo-link" data-placeholder-label="Demo Proyek">
+          <span data-i18n="modal.demoBtn">Demo / Dokumentasi</span>
           <svg class="btn-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M7 7h10v10"></path>
             <path d="M7 17 17 7"></path>
@@ -839,15 +817,15 @@
     </div>
   </div>
 
-  <!-- Glass Toast Notification -->
+  <!-- Toast Notification -->
   <div class="toast-container" aria-live="polite" aria-atomic="true">
-    <div class="glass-toast" id="glass-toast" role="status">
-      <span class="glass-icon-box icon-xs toast-icon" id="toast-icon" aria-hidden="true">
+    <div class="toast" id="toast" role="status">
+      <span class="toast-icon" id="toast-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="20 6 9 17 4 12"></polyline>
         </svg>
       </span>
-      <span class="toast-message" id="toast-message">Email berhasil disalin</span>
+      <span class="toast-message" id="toast-message"></span>
     </div>
   </div>
 
