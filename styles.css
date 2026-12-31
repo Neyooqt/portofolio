@@ -1310,9 +1310,18 @@ select:focus-visible {
    -------------------------------------------------------------------------- */
 .contact-card {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 24px;
-  padding: 24px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  padding: 20px 16px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.contact-content {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .contact-desc {
@@ -1320,21 +1329,30 @@ select:focus-visible {
   font-size: 0.95rem;
   line-height: 1.65;
   color: var(--text-secondary);
-  max-width: 56ch;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .contact-channels {
-  margin-top: 22px;
+  margin-top: 20px;
   display: flex;
   flex-direction: column;
   gap: 12px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .channel-row {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 14px;
+  padding: 16px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   border-radius: var(--radius-md);
   background: var(--surface-inset);
   border: 1px solid var(--border-subtle);
@@ -1344,6 +1362,8 @@ select:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  width: 100%;
+  max-width: 100%;
   min-width: 0;
 }
 
@@ -1355,16 +1375,48 @@ select:focus-visible {
 }
 
 .channel-value {
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 600;
   color: var(--text-primary);
+  min-width: 0;
+  max-width: 100%;
   overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .channel-actions {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.channel-actions .btn {
+  width: 100%;
+  min-width: 0;
+  padding-inline: 10px;
+}
+
+.channel-actions .channel-btn-full {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 640px) {
+  .channel-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .channel-actions .btn {
+    width: auto;
+    padding-inline: 14px;
+  }
+  .channel-actions .channel-btn-full {
+    grid-column: auto;
+    width: auto;
+  }
 }
 
 .copy-icon,
@@ -1382,9 +1434,12 @@ select:focus-visible {
 
 .social-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   align-content: start;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .social-card {
@@ -1392,7 +1447,10 @@ select:focus-visible {
   align-items: center;
   gap: 12px;
   min-height: 68px;
-  padding: 12px 14px;
+  padding: 16px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   border-radius: var(--radius-md);
   background: var(--surface-inset);
   border: 1px solid var(--border-subtle);
@@ -1400,7 +1458,7 @@ select:focus-visible {
 }
 
 .social-card:active {
-  transform: scale(0.985);
+  transform: scale(0.97);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1416,8 +1474,9 @@ select:focus-visible {
 .social-meta {
   display: flex;
   flex-direction: column;
-  min-width: 0;
   flex: 1;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .social-name {
@@ -1428,7 +1487,9 @@ select:focus-visible {
 }
 
 .social-handle {
-  font-size: 0.74rem;
+  display: block;
+  max-width: 100%;
+  font-size: 0.72rem;
   color: var(--text-muted);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1443,7 +1504,7 @@ select:focus-visible {
 
 /* Footer */
 .site-footer {
-  padding: 16px 0 92px;
+  padding: 16px 0 calc(104px + env(safe-area-inset-bottom));
 }
 
 .footer-inner {
@@ -1637,7 +1698,7 @@ select:focus-visible {
     grid-template-columns: repeat(2, 1fr);
   }
   .social-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1757,7 +1818,7 @@ select:focus-visible {
   }
 
   .social-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
