@@ -132,7 +132,7 @@ const I18N = {
       specExpLabel: 'Pengalaman',
       specExpValue: '2 Magang · 10 Bulan',
       specFieldLabel: 'Fokus Utama',
-      specFieldValue: 'FTTH · ODP · IT Support'
+      specFieldValue: 'Network Engineer, IT Infrastructure, & Technical Support'
     },
     about: {
       eyebrow: '01 / TENTANG SAYA',
@@ -226,7 +226,6 @@ const I18N = {
       summaryLabel: 'Ringkasan Proyek',
       focusLabel: 'Peran & Fokus Teknis',
       toolsLabel: 'Tools & Teknologi',
-      demoBtn: 'Demo / Dokumentasi',
       closeAria: 'Tutup detail proyek'
     },
     footer: {
@@ -243,7 +242,6 @@ const I18N = {
       emailCopied: (email) => `Email ${email} berhasil disalin`,
       phoneCopied: (phone) => `Nomor ${phone} berhasil disalin`,
       copyFailed: 'Tidak dapat menyalin otomatis — silakan salin manual',
-      placeholderLink: (label) => `Tautan ${label} belum tersedia`,
       langSwitched: 'Bahasa diubah ke Indonesia'
     }
   },
@@ -277,7 +275,7 @@ const I18N = {
       specExpLabel: 'Experience',
       specExpValue: '2 Internships · 10 Mos',
       specFieldLabel: 'Core Focus',
-      specFieldValue: 'FTTH · ODP · IT Support'
+      specFieldValue: 'Network Engineer, IT Infrastructure, & Technical Support'
     },
     about: {
       eyebrow: '01 / ABOUT ME',
@@ -371,7 +369,6 @@ const I18N = {
       summaryLabel: 'Project Summary',
       focusLabel: 'Role & Technical Focus',
       toolsLabel: 'Tools & Technologies',
-      demoBtn: 'Demo / Docs',
       closeAria: 'Close project details'
     },
     footer: {
@@ -388,7 +385,6 @@ const I18N = {
       emailCopied: (email) => `Email ${email} copied to clipboard`,
       phoneCopied: (phone) => `Number ${phone} copied to clipboard`,
       copyFailed: 'Could not copy automatically — please copy manually',
-      placeholderLink: (label) => `${label} link is not available yet`,
       langSwitched: 'Language switched to English'
     }
   }
@@ -409,7 +405,7 @@ function getProjectIllustration(type) {
         </defs>
         <path d="M24 176 H376" stroke="currentColor" stroke-opacity="0.08"/>
         <path d="M24 52 H376" stroke="currentColor" stroke-opacity="0.06" stroke-dasharray="4 6"/>
-        <path d="M126 112 H166 M234 112 H274" stroke="url(#srvStroke)" stroke-width="1.6" stroke-dasharray="4 4"/>
+        <path d="M126 112 H166 M234 112 H281" stroke="url(#srvStroke)" stroke-width="1.6" stroke-dasharray="4 4"/>
         <rect x="44" y="76" width="82" height="72" rx="12" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2"/>
         <circle cx="58" cy="90" r="2.6" fill="#22d3ee" fill-opacity="0.8"/>
         <circle cx="67" cy="90" r="2.6" fill="#3b82f6" fill-opacity="0.6"/>
@@ -443,7 +439,7 @@ function getProjectIllustration(type) {
           </linearGradient>
         </defs>
         <path d="M28 178 H372" stroke="currentColor" stroke-opacity="0.08"/>
-        <path d="M200 72 L106 138 M200 72 L200 138 M200 72 L294 138" stroke="url(#schStroke)" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <path d="M200 78 L106 126 M200 78 L200 126 M200 78 L294 126" stroke="url(#schStroke)" stroke-width="1.5" stroke-dasharray="4 4"/>
         <rect x="148" y="34" width="104" height="44" rx="13" fill="currentColor" fill-opacity="0.06" stroke="url(#schStroke)" stroke-width="1.5"/>
         <circle cx="170" cy="56" r="4" fill="#22d3ee"/>
         <path d="M184 52 H234 M184 60 H218" stroke="currentColor" stroke-opacity="0.48" stroke-width="1.6" stroke-linecap="round"/>
@@ -546,8 +542,6 @@ const elements = {
   modalDesc: document.getElementById('modal-description'),
   modalFocus: document.getElementById('modal-focus'),
   modalTools: document.getElementById('modal-tools'),
-  modalGithub: document.getElementById('modal-github-link'),
-  modalDemo: document.getElementById('modal-demo-link'),
   copyEmailBtn: document.getElementById('copy-email-btn'),
   copyEmailLabel: document.getElementById('copy-email-label'),
   emailText: document.getElementById('contact-email-text'),
@@ -636,30 +630,6 @@ function hydrateProfileConfig() {
   if (elements.socialLinkedin) {
     elements.socialLinkedin.setAttribute('href', PORTFOLIO_CONFIG.linkedinUrl);
   }
-}
-
-function configureModalLink(anchorEl, url, label) {
-  if (!anchorEl) return;
-  const isPlaceholder = !url || url === '#';
-  anchorEl.setAttribute('href', isPlaceholder ? '#' : url);
-  anchorEl.setAttribute('data-placeholder-label', label);
-
-  if (isPlaceholder) {
-    anchorEl.removeAttribute('target');
-    anchorEl.removeAttribute('rel');
-  } else {
-    anchorEl.setAttribute('target', '_blank');
-    anchorEl.setAttribute('rel', 'noopener noreferrer');
-  }
-}
-
-function handlePlaceholderClick(event) {
-  const link = event.target.closest('a[href="#"]');
-  if (!link) return;
-  const label = link.getAttribute('data-placeholder-label');
-  if (!label) return;
-  event.preventDefault();
-  showToast(getDict().toast.placeholderLink(label), 'info');
 }
 
 /* ==========================================================================
@@ -1039,9 +1009,6 @@ function fillModalContent(project) {
   elements.modalTools.innerHTML = content.tools
     .map((tool) => `<span class="tag mono-tag">${escapeHtml(tool)}</span>`)
     .join('');
-
-  configureModalLink(elements.modalGithub, project.githubUrl, 'GitHub');
-  configureModalLink(elements.modalDemo, project.demoUrl, 'Demo / Docs');
 }
 
 function openProjectModal(project, triggerEl) {
@@ -1222,8 +1189,6 @@ function init() {
   initModal();
   initCopyButtons();
   initScrollSpy();
-
-  document.addEventListener('click', handlePlaceholderClick);
 
   const recalcAll = () => {
     syncNavIndicators();
